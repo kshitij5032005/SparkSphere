@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sparksphere Design System - Mobile-First Sports Assessment App */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --primary: 206 74% 52%; /* Sport Blue #1E88E5 */
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 206 74% 62%;
+    --primary-dark: 206 74% 42%;
+    
+    --secondary: 142 76% 36%; /* Success Green #00C853 */
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 142 76% 36%; /* Green accent */
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 3 77% 56%; /* Error Red #E53935 */
+    --destructive-foreground: 0 0% 100%;
+    
+    --warning: 36 100% 50%; /* Warning Yellow */
+    --warning-foreground: 0 0% 10%;
+    
+    /* Neutral Colors */
+    --background: 210 33% 98%; /* Light background #F7F9FC */
+    --foreground: 220 13% 20%;
+    
+    --card: 0 0% 100%; /* White cards */
+    --card-foreground: 220 13% 20%;
+    
+    --muted: 210 20% 96%;
+    --muted-foreground: 220 9% 46%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 20%;
+    
+    --border: 214 20% 91%;
+    --input: 214 20% 91%;
+    --ring: 206 74% 52%;
+    
+    /* Status Colors */
+    --success: 142 76% 36%;
+    --info: 199 89% 48%;
+    --pending: 36 100% 50%;
+    
+    /* Gamification */
+    --bronze: 30 59% 53%;
+    --silver: 0 0% 75%;
+    --gold: 48 95% 53%;
+    
+    /* Spacing & Radius */
+    --radius: 0.75rem; /* 12px rounded corners */
+    --radius-sm: 0.5rem;
+    --radius-lg: 1rem;
+    --radius-full: 9999px;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    
+    /* Animations */
+    --transition-fast: 150ms;
+    --transition-base: 200ms;
+    --transition-slow: 300ms;
+    
+    /* Mobile-specific */
+    --header-height: 3.5rem;
+    --footer-height: 4rem;
+    --safe-area-top: 20px;
+    --safe-area-bottom: 20px;
+  }
+  
+  .dark {
+    --background: 220 13% 10%;
+    --foreground: 210 20% 98%;
+    
+    --card: 220 13% 15%;
+    --card-foreground: 210 20% 98%;
+    
+    --primary: 206 74% 52%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 142 76% 36%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --muted: 220 13% 20%;
+    --muted-foreground: 215 20% 65%;
+    
+    --accent: 142 76% 36%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 3 77% 56%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 13% 25%;
+    --input: 220 13% 25%;
+    --ring: 206 74% 52%;
+    
+    --popover: 220 13% 15%;
+    --popover-foreground: 210 20% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  /* Mobile viewport optimization */
+  #root {
+    @apply min-h-screen flex flex-col;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Component Variants */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:opacity-90 px-6 py-3 rounded-[var(--radius)] font-medium transition-all duration-200 active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply bg-muted text-foreground hover:bg-muted/80 px-6 py-3 rounded-[var(--radius)] font-medium transition-all duration-200;
+  }
+  
+  .btn-success {
+    @apply bg-secondary text-secondary-foreground hover:opacity-90 px-6 py-3 rounded-[var(--radius)] font-medium transition-all duration-200;
+  }
+  
+  .card-base {
+    @apply bg-card rounded-[var(--radius)] p-4 shadow-sm border border-border;
+  }
+  
+  .input-base {
+    @apply w-full px-4 py-3 bg-background border border-input rounded-[var(--radius)] focus:ring-2 focus:ring-ring focus:border-transparent transition-all;
+  }
+  
+  /* Status Indicators */
+  .status-online {
+    @apply w-2 h-2 bg-secondary rounded-full animate-pulse;
+  }
+  
+  .status-offline {
+    @apply w-2 h-2 bg-muted rounded-full;
+  }
+  
+  /* Badge Styles */
+  .badge-bronze {
+    @apply bg-bronze/20 text-bronze border border-bronze/30;
+  }
+  
+  .badge-silver {
+    @apply bg-silver/20 text-silver-foreground border border-silver/30;
+  }
+  
+  .badge-gold {
+    @apply bg-gold/20 text-gold-foreground border border-gold/30;
+  }
+  
+  /* Mobile-specific helpers */
+  .safe-top {
+    padding-top: var(--safe-area-top);
+  }
+  
+  .safe-bottom {
+    padding-bottom: var(--safe-area-bottom);
+  }
+  
+  /* Animations */
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes scale-in {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scale-in 0.2s ease-out;
+  }
+}
