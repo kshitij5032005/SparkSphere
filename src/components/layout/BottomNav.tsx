@@ -20,7 +20,7 @@ export const BottomNav: React.FC = () => {
   const t = TRANSLATIONS[language];
 
   return (
-    <nav className="h-16 bg-card border-t border-border flex items-center justify-around px-2 sticky bottom-0">
+ <nav className="fixed bottom-0 left-0 right-0 h-16 bg-card border-t border-border flex items-center justify-around px-2 z-30">
    {navItems.map((item) => {
   const Icon = item.icon;
   const isActive =
